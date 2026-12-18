@@ -16,7 +16,7 @@
           },
           "example": 0
         }
-      ]      
+      ]
     },
     {
       "id": "changedStoragedefaultmode",
@@ -34,8 +34,8 @@
           },
           "example": 0
         }
-      ] 
-    },    
+      ]
+    },
     {
       "id": "changedBattery",
       "title": {
@@ -153,26 +153,6 @@
             "de": "Verbrauch"
           },
           "example": 200
-        }
-      ]
-    },
-    {
-      "id": "measure_voltage_changed",
-      "title": {
-        "en": "The voltage changed",
-        "nl": "Het voltage is veranderd",
-        "de": "Spannung hat sich geändert"
-      },
-      "tokens": [
-        {
-          "name": "measure_voltage",
-          "title": {
-            "en": "Voltage",
-            "nl": "Voltage",
-            "de": "Spannung"
-          },
-          "type": "number",
-          "example": 230
         }
       ]
     },
@@ -320,6 +300,44 @@
           "example": 100
         }
       ]
+    },
+    {
+      "id": "measure_battery_changed",
+      "title": {
+        "en": "The battery level changed",
+        "nl": "Het accuniveau is veranderd",
+        "de": "Der Batteriestand hat sich geändert",
+        "fr": "Le niveau de la batterie a changé",
+        "it": "Il livello della batteria è cambiato",
+        "sv": "Batterinivån ändrades",
+        "no": "Batterinivået ble endret",
+        "es": "El nivel de la batería ha cambiado",
+        "da": "Batteriniveauet har ændret sig",
+        "ru": "Уровень аккумулятора изменен",
+        "pl": "Zmiana poziomu naładowania baterii",
+        "ko": "배터리 수준 변경됨"
+      },
+      "tokens": [
+        {
+          "name": "measure_battery",
+          "title": {
+            "en": "Battery",
+            "nl": "Accuniveau",
+            "de": "Batterie",
+            "fr": "Batterie",
+            "it": "Batteria",
+            "sv": "Batteri",
+            "no": "Batteri",
+            "es": "Batería",
+            "da": "Batteri",
+            "ru": "Аккумулятор",
+            "pl": "Bateria",
+            "ko": "배터리"
+          },
+          "type": "number",
+          "example": 99
+        }
+      ]
     }
   ],
   "conditions": [
@@ -328,6 +346,10 @@
       "title": {
         "en": "Battery !{{is|isn't}} higher than",
         "de": "Batteriestand !{{ist|ist nicht}} größer als"
+      },
+      "titleFormatted": {
+        "en": "Battery !{{is|isn't}} higher than [[charged]] %",
+        "de": "Batteriestand !{{ist|ist nicht}} größer als [[charged]] %"
       },
       "hint": {
         "en": "Battery charged in percentage",
@@ -346,6 +368,10 @@
         "en": "Battery charging !{{is|isn't}} higher than",
         "de": "Batterieladeleistung !{{ist|ist nicht}} größer als"
       },
+      "titleFormatted": {
+        "en": "Battery charging !{{is|isn't}} higher than [[charging]] W",
+        "de": "Batterieladeleistung !{{ist|ist nicht}} größer als [[charging]] W"
+      },
       "hint": {
         "en": "Battery charging in Watt",
         "de": "Batterieladeleistung in Watt"
@@ -362,6 +388,10 @@
       "title": {
         "en": "Battery discharging !{{is|isn't}} higher than",
         "de": "Batterieentladeleistung !{{ist|ist nicht}} größer als"
+      },
+      "titleFormatted": {
+        "en": "Battery discharging !{{is|isn't}} higher than [[discharging]] W",
+        "de": "Batterieentladeleistung !{{ist|ist nicht}} größer als [[discharging]] W"
       },
       "hint": {
         "en": "Battery discharging in Watt",
@@ -380,6 +410,10 @@
         "en": "Grid export !{{is|isn't}} higher than",
         "de": "Netzexportleistung !{{ist|ist nicht}} größer als"
       },
+      "titleFormatted": {
+        "en": "Grid export !{{is|isn't}} higher than [[export]] W",
+        "de": "Netzexportleistung !{{ist|ist nicht}} größer als [[export]] W"
+      },
       "hint": {
         "en": "Grid export",
         "de": "Netzexportleistung"
@@ -397,6 +431,10 @@
         "en": "Grid import !{{is|isn't}} higher than",
         "de": "Netzimportleistung !{{ist|ist nicht}} größer als"
       },
+      "titleFormatted": {
+        "en": "Grid import !{{is|isn't}} higher than [[import]] W",
+        "de": "Netzimportleistung !{{ist|ist nicht}} größer als [[import]] W"
+      },
       "hint": {
         "en": "Grid import",
         "de": "Netzimportleistung"
@@ -413,6 +451,10 @@
       "title": {
         "en": "Inverter + Battery !{{is|isn't}} higher than",
         "de": "Solar- und Batterie-Wechselrichterleistung !{{ist|ist nicht}} größer als"
+      },
+      "titleFormatted": {
+        "en": "Inverter + Battery !{{is|isn't}} higher than [[charging]] W",
+        "de": "Solar- und Batterie-Wechselrichterleistung !{{ist|ist nicht}} größer als [[charging]] W"
       },
       "hint": {
         "en": "Inverter plus battery charging in Watt",
@@ -649,6 +691,10 @@
         "en": "Set Storage Control Mode to",
         "de": "Setze Speicherkontrollmodus auf"
       },
+      "titleFormatted": {
+        "en": "Set Storage Control Mode to [[mode]]",
+        "de": "Setze Speicherkontrollmodus auf [[mode]]"
+      },
       "args": [
         {
           "name": "mode",
@@ -698,6 +744,10 @@
       "title": {
         "en": "Set Storage Charge/Discharge Mode to",
         "de": "Setze Speicher-Lade/Entlade-Modus auf"
+      },
+      "titleFormatted": {
+        "en": "Set Storage Charge/Discharge Mode to [[mode]]",
+        "de": "Setze Speicher-Lade/Entlade-Modus auf [[mode]]"
       },
       "args": [
         {
@@ -770,6 +820,10 @@
         "en": "Set Charge power to",
         "de": "Setze maximale Ladeleistung auf"
       },
+      "titleFormatted": {
+        "en": "Set Charge power to [[chargepower]]",
+        "de": "Setze maximale Ladeleistung auf [[chargepower]]"
+      },
       "args": [
         {
           "type": "dropdown",
@@ -779,6 +833,18 @@
               "id": "0",
               "label": {
                 "en": "0W"
+              }
+            },
+            {
+              "id": "100",
+              "label": {
+                "en": "100W"
+              }
+            },
+            {
+              "id": "250",
+              "label": {
+                "en": "250W"
               }
             },
             {
@@ -845,6 +911,10 @@
         "en": "Set Discharge power to",
         "de": "Setze maximale Entladeleistung auf"
       },
+      "titleFormatted": {
+        "en": "Set Discharge power to [[dischargepower]]",
+        "de": "Setze maximale Entladeleistung auf [[dischargepower]]"
+      },
       "args": [
         {
           "type": "dropdown",
@@ -855,13 +925,13 @@
               "label": {
                 "en": "0W"
               }
-            },             
+            },
             {
               "id": "10",
               "label": {
                 "en": "10W"
               }
-            },            
+            },
             {
               "id": "50",
               "label": {
@@ -873,7 +943,7 @@
               "label": {
                 "en": "100W"
               }
-            },                        
+            },
             {
               "id": "500",
               "label": {

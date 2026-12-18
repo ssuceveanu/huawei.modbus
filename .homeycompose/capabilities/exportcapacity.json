@@ -1,0 +1,29 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Power Limit",
+    "da": "Effektgrænse",
+    "de": "Leistungsgrenze",
+    "es": "Límite de potencia",
+    "fr": "Limite de puissance",
+    "it": "Limite di potenza",
+    "ko": "전력 한도",
+    "nl": "Vermogenslimiet",
+    "no": "Effektgrense",
+    "pl": "Limit mocy",
+    "sv": "Effektgräns"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "uiQuickAction": true,
+  "insights": false,
+  "icon": "/assets/limit.svg",
+  "units": {
+    "en": "W"
+  },
+  "decimals": 0,
+  "min": 0,
+  "max": 6000,
+  "step": 1
+}

@@ -10,20 +10,12 @@
   "capabilities": [
     "measure_power",
     "measure_current",
-    "measure_current.phase1",
-    "measure_current.phase2",
-    "measure_current.phase3",
-    "measure_voltage.phase1",
-    "measure_voltage.phase2",
-    "measure_voltage.phase3",
-    "measure_voltage.phase1n",
-    "measure_voltage.phase2n",
-    "measure_voltage.phase3n",
     "measure_temperature.invertor",
     "invertorstatus",
     "meter_power",
     "meter_power.daily",
-    "activepowerlimit"
+    "activepowerlimit",
+    "powerreduce"
   ],
   "capabilitiesOptions": {
     "measure_power": {
@@ -165,7 +157,7 @@
           "label": {
             "en": "Max peak power in W"
           }
-        },        
+        },
         {
           "id": "id",
           "type": "number",
@@ -173,12 +165,22 @@
           "step": 1,
           "attr": {
             "min": 0,
-            "max": 50
+            "max": 126
           },
           "label": {
             "en": "Inverter ID",
             "nl": "Inverter ID",
             "de": "Wechselrichter-ID"
+          }
+        },
+        {
+          "id": "pollinginterval",
+          "type": "number",
+          "value": 28,
+          "min": 5,
+          "units": { "en": "seconds" },
+          "label": {
+            "en": "Polling interval"
           }
         }
       ]

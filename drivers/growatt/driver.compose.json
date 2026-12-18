@@ -10,6 +10,7 @@
     ]
   },
   "capabilities": [
+    "growatt_onoff",
     "measure_power",
     "measure_power.input",
     "measure_power.gridoutput",
@@ -25,7 +26,11 @@
     "meter_power.pv1TotalEnergy",
     "meter_power.pv2TodayEnergy",
     "meter_power.pv2TotalEnergy",
-    "measure_voltage.meter"
+    "measure_voltage.meter",
+    "exportlimitenabled",
+    "exportlimitpowerrate",
+    "exportcapacity",
+    "target_power"
   ],
   "capabilitiesOptions": {
     "measure_power": {
@@ -197,7 +202,7 @@
           "label": {
             "en": "Max peak power in W"
           }
-        },        
+        },
         {
           "id": "id",
           "type": "number",
@@ -211,6 +216,59 @@
             "en": "Inverter ID",
             "nl": "Inverter ID",
             "de": "Wechselrichter-ID"
+          }
+        },
+        {
+          "id": "ems_control",
+          "type": "checkbox",
+          "value": false,
+          "label": {
+            "en": "Enable EMS control (export limit)",
+            "nl": "EMS-aansturing inschakelen (exportlimiet)"
+          },
+          "hint": {
+            "en": "Allow an external Energy Management System to write exportlimitenabled and exportlimitpowerrate via setCapabilityValue(). Only enable this if your inverter supports export limiting via a compatible meter on the Modbus network.",
+            "nl": "Sta een extern EMS toe om exportlimitenabled en exportlimitpowerrate te schrijven via setCapabilityValue(). Schakel dit alleen in als jouw omvormer exportbeperking ondersteunt via een compatibele meter op het Modbus-netwerk."
+          }
+        },
+        {
+          "id": "pollinginterval",
+          "type": "number",
+          "value": 28,
+          "min": 10,
+          "label": {
+            "en": "Polling interval"
+          }
+        },
+        {
+          "id": "block_read",
+          "type": "checkbox",
+          "value": false,
+          "label": {
+            "en": "Read registers in blocks",
+            "nl": "Registers in blokken lezen"
+          },
+          "hint": {
+            "en": "Read the registers in a few block requests instead of one request per register. Enable this if your datalogger (e.g. ShineWiLan-X2) stops answering after a while.",
+            "nl": "Lees de registers met een paar blokverzoeken in plaats van één verzoek per register. Zet dit aan als je datalogger (bv. ShineWiLan-X2) na een tijd niet meer antwoordt."
+          }
+        },
+        {
+          "id": "unavailable_after",
+          "type": "number",
+          "value": 3,
+          "step": 1,
+          "attr": {
+            "min": 0,
+            "max": 100
+          },
+          "label": {
+            "en": "Mark unavailable after failed polls",
+            "nl": "Onbeschikbaar na mislukte polls"
+          },
+          "hint": {
+            "en": "Mark the device unavailable after this many failed polls in a row (e.g. at night, or when the WiFi datalogger doesn't answer). Polling continues and the device becomes available again after the first successful poll. 0 = never mark unavailable.",
+            "nl": "Zet het apparaat op onbeschikbaar na zoveel mislukte polls achter elkaar (bv. 's nachts, of als de wifi-datalogger niet antwoordt). Het pollen gaat door en het apparaat wordt weer beschikbaar na de eerste geslaagde poll. 0 = nooit op onbeschikbaar zetten."
           }
         }
       ]

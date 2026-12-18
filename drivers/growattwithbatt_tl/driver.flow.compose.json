@@ -1,10 +1,38 @@
 {
   "actions": [
     {
+      "id": "grid_first_discharge_percentage",
+      "title": {
+        "en": "Discharge powerrate, grid first"
+      },
+      "titleFormatted": {
+        "en": "Discharge powerrate, grid first [[value]]%"
+      },
+      "args": [
+        {
+          "type": "range",
+          "name": "value",
+          "title": {
+            "en": "percentage",
+            "de": "Prozent",
+            "sv": "Procent"
+          },
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "labelDecimals": 0
+        }
+      ]
+    },
+    {
       "id": "period1",
       "title": {
         "en": "Time slot 1:",
         "de": "Zeitfenster 1:"
+      },
+      "titleFormatted": {
+        "en": "Time slot 1: [[hourstart]]:[[minstart]] - [[hourstop]]:[[minstop]], priority: [[priority]], state: [[active]]",
+        "de": "Zeitfenster 1: [[hourstart]]:[[minstart]] - [[hourstop]]:[[minstop]], Priorität: [[priority]], Status: [[active]]"
       },
       "args": [
         {
@@ -84,9 +112,9 @@
                 "en": "Grid",
                 "de": "Netz"
               }
-            }            
+            }
           ]
-        },                
+        },
         {
           "name": "active",
           "type": "dropdown",
@@ -106,7 +134,7 @@
               }
             }
           ]
-        }        
+        }
       ]
     },
     {
@@ -115,6 +143,10 @@
         "en": "Time slot 2:",
         "de": "Zeitfenster 2:"
       },
+      "titleFormatted": {
+        "en": "Time slot 2: [[hourstart]]:[[minstart]] - [[hourstop]]:[[minstop]], priority: [[priority]], state: [[active]]",
+        "de": "Zeitfenster 2: [[hourstart]]:[[minstart]] - [[hourstop]]:[[minstop]], Priorität: [[priority]], Status: [[active]]"
+      },
       "args": [
         {
           "type": "range",
@@ -193,9 +225,9 @@
                 "en": "Grid",
                 "de": "Netz"
               }
-            }            
+            }
           ]
-        },                
+        },
         {
           "name": "active",
           "type": "dropdown",
@@ -215,7 +247,7 @@
               }
             }
           ]
-        }        
+        }
       ]
     },
     {
@@ -224,114 +256,9 @@
         "en": "Time slot 3:",
         "de": "Zeitfenster 3:"
       },
-      "args": [
-        {
-          "type": "range",
-          "name": "hourstart",
-          "title": {
-            "en": "Hour",
-            "de": "Stunde"
-          },
-          "min": 0,
-          "max": 23,
-          "step": 1,
-          "labelDecimals": 0,
-          "label": ":"
-        },
-        {
-          "type": "range",
-          "name": "minstart",
-          "title": {
-            "en": "Minute",
-            "de": "Minute"
-          },
-          "min": 0,
-          "max": 59,
-          "step": 1,
-          "labelDecimals": 0,
-          "label": " ~ "
-        },
-        {
-          "type": "range",
-          "name": "hourstop",
-          "title": {
-            "en": "Hour",
-            "de": "Stunde"
-          },
-          "min": 0,
-          "max": 23,
-          "step": 1,
-          "labelDecimals": 0,
-          "label": ":"
-        },
-        {
-          "type": "range",
-          "name": "minstop",
-          "title": {
-            "en": "Minute",
-            "de": "Minute"
-          },
-          "min": 0,
-          "max": 59,
-          "step": 1,
-          "labelDecimals": 0,
-          "label": " priority: "
-        },
-        {
-          "name": "priority",
-          "type": "dropdown",
-          "label": " state: ",
-          "values": [
-            {
-              "id": "0",
-              "title": {
-                "en": "Load",
-                "de": "Last"
-              }
-            },
-            {
-              "id": "32",
-              "title": {
-                "en": "Battery",
-                "de": "Batterie"
-              }
-            },
-            {
-              "id": "64",
-              "title": {
-                "en": "Grid",
-                "de": "Netz"
-              }
-            }            
-          ]
-        },                
-        {
-          "name": "active",
-          "type": "dropdown",
-          "values": [
-            {
-              "id": "0",
-              "title": {
-                "en": "Disabled",
-                "de": "Deaktiviert"
-              }
-            },
-            {
-              "id": "128",
-              "title": {
-                "en": "Enabled",
-                "de": "Aktiviert"
-              }
-            }
-          ]
-        }        
-      ]
-    },
-    {
-      "id": "period4",
-      "title": {
-        "en": "Time slot 4:",
-        "de": "Zeitfenster 4:"
+      "titleFormatted": {
+        "en": "Time slot 3: [[hourstart]]:[[minstart]] - [[hourstop]]:[[minstop]], priority: [[priority]], state: [[active]]",
+        "de": "Zeitfenster 3: [[hourstart]]:[[minstart]] - [[hourstop]]:[[minstop]], Priorität: [[priority]], Status: [[active]]"
       },
       "args": [
         {
@@ -411,9 +338,9 @@
                 "en": "Grid",
                 "de": "Netz"
               }
-            }            
+            }
           ]
-        },                
+        },
         {
           "name": "active",
           "type": "dropdown",
@@ -433,8 +360,121 @@
               }
             }
           ]
-        }        
+        }
       ]
-    }                            
+    },
+    {
+      "id": "period4",
+      "title": {
+        "en": "Time slot 4:",
+        "de": "Zeitfenster 4:"
+      },
+      "titleFormatted": {
+        "en": "Time slot 4: [[hourstart]]:[[minstart]] - [[hourstop]]:[[minstop]], priority: [[priority]], state: [[active]]",
+        "de": "Zeitfenster 4: [[hourstart]]:[[minstart]] - [[hourstop]]:[[minstop]], Priorität: [[priority]], Status: [[active]]"
+      },
+      "args": [
+        {
+          "type": "range",
+          "name": "hourstart",
+          "title": {
+            "en": "Hour",
+            "de": "Stunde"
+          },
+          "min": 0,
+          "max": 23,
+          "step": 1,
+          "labelDecimals": 0,
+          "label": ":"
+        },
+        {
+          "type": "range",
+          "name": "minstart",
+          "title": {
+            "en": "Minute",
+            "de": "Minute"
+          },
+          "min": 0,
+          "max": 59,
+          "step": 1,
+          "labelDecimals": 0,
+          "label": " ~ "
+        },
+        {
+          "type": "range",
+          "name": "hourstop",
+          "title": {
+            "en": "Hour",
+            "de": "Stunde"
+          },
+          "min": 0,
+          "max": 23,
+          "step": 1,
+          "labelDecimals": 0,
+          "label": ":"
+        },
+        {
+          "type": "range",
+          "name": "minstop",
+          "title": {
+            "en": "Minute",
+            "de": "Minute"
+          },
+          "min": 0,
+          "max": 59,
+          "step": 1,
+          "labelDecimals": 0,
+          "label": " priority: "
+        },
+        {
+          "name": "priority",
+          "type": "dropdown",
+          "label": " state: ",
+          "values": [
+            {
+              "id": "0",
+              "title": {
+                "en": "Load",
+                "de": "Last"
+              }
+            },
+            {
+              "id": "32",
+              "title": {
+                "en": "Battery",
+                "de": "Batterie"
+              }
+            },
+            {
+              "id": "64",
+              "title": {
+                "en": "Grid",
+                "de": "Netz"
+              }
+            }
+          ]
+        },
+        {
+          "name": "active",
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "0",
+              "title": {
+                "en": "Disabled",
+                "de": "Deaktiviert"
+              }
+            },
+            {
+              "id": "128",
+              "title": {
+                "en": "Enabled",
+                "de": "Aktiviert"
+              }
+            }
+          ]
+        }
+      ]
+    }
   ]
 }

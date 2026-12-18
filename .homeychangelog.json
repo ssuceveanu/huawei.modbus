@@ -103,5 +103,62 @@
   },
   "3.0.116": {
     "en": "Solax inverter"
-  }                                                     
+  },
+  "3.0.132": {
+    "en": "small fixes"
+  },
+  "3.0.146": {
+    "en": "kostal inverter"
+  },
+  "3.0.168": {
+    "en": "Huawei inverter with Emma, Double Huawei inverter with S-Dongle, Sungrow string inverter, Sigenergy"
+  },
+  "3.0.169": {
+    "en": "adding cumulativeImportedCapability, cumulativeExportedCapability"
+  },
+  "3.0.173": {
+    "en": "adding huawei battery flow actions, sungrow battery power +/- after firmware upgrade"
+  },
+  "3.0.174": {
+    "en": "meter_power and measure power flow triggers"
+  },
+  "3.0.223": {
+    "en": "growat sph battery & sungrow, solax ultra, sigenergy, sungrow battery, huawei emma changes, batt (dis)charge triggers"
+  },
+  "3.0.224": {
+    "en": "Updated Growatt TL3-S series driver, removed not supported capabilities, added capability and flow card to set export capacity. Added correct images and icon."
+  },
+  "3.0.225": {
+    "en": "Updated Growatt TL3-S with Battery series driver"
+  },
+  "3.0.226": {
+    "en": "Updated Growatt TLS"
+  },
+  "3.0.227": {
+    "en": "Added Power Limit slider to Growatt TLS"
+  },
+  "3.0.228": {
+    "en": "Cleaned up migration code for Growatt TLS"
+  },
+  "3.0.230": {
+    "en": "Growatt TL batt Grid First discharge power rate"
+  },
+  "3.0.232": {
+    "en": "solaredge pv only cap on batt devices, set own refresh timer on growatt"
+  },
+  "3.0.233": {
+    "en": "sungow reserve_soc_for_backup, growatt tl ongridgridfirststopsoc"
+  },
+  "3.0.309": {
+    "en": "virtual battery device, batch poll growatt for ShineWiLan-X2"
+  },
+  "3.0.310": {
+    "en": "Removed target_power.json file which was overriding a default capability. This was causing issues with the Growatt TL3-S series driver."
+  },
+  "3.0.313": {
+    "en": "Growatt SPH: EPS readout, register 1080 scale and inverter-clock time"
+  },
+  "3.0.314": {
+    "en": "sigenergy fixes"
+  }
 }

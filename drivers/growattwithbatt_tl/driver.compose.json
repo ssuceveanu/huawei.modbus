@@ -10,6 +10,7 @@
     ]
   },
   "capabilities": [
+    "growatt_onoff",
     "measure_power",
     "measure_power.input",
     "measure_power.gridoutput",
@@ -49,8 +50,10 @@
     "period1",
     "period2",
     "period3",
-    "period4",    
-    "battacchargeswitch"
+    "period4",
+    "battacchargeswitch",
+    "gridfirstdischargepowerrate",
+    "ongridgridfirststopsoc"
   ],
   "capabilitiesOptions": {
     "measure_power": {
@@ -311,7 +314,7 @@
           "label": {
             "en": "Max peak power in W"
           }
-        },        
+        },
         {
           "id": "id",
           "type": "number",
@@ -325,6 +328,15 @@
             "en": "Inverter ID",
             "nl": "Inverter ID",
             "de": "Wechselrichter-ID"
+          }
+        },
+        {
+          "id": "pollinginterval",
+          "type": "number",
+          "value": 28,
+          "min": 10,
+          "label": {
+            "en": "Polling interval"
           }
         }
       ]

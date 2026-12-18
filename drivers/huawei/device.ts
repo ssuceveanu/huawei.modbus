@@ -1,21 +1,23 @@
+// eslint-disable-next-line node/no-missing-import
+import withErrorContext from '../../lib/error-context';
 import * as Modbus from 'jsmodbus';
 import net from 'net';
-import {checkHoldingRegisterHuawei} from '../response';
+import { checkHoldingRegisterHuawei } from '../response';
 import { Huawei } from '../huawei';
 
-const RETRY_INTERVAL = 32 * 1000; 
+const RETRY_INTERVAL = 32 * 1000;
 
 class MyHuaweiDevice extends Huawei {
-  timer!: NodeJS.Timer;  
+  timer!: NodeJS.Timer;
   /**
    * onInit is called when the device is initialized.
    */
   async onInit() {
     this.log('MyHuaweiDevice has been initialized');
 
-    let name = this.getData().id;
-    this.log("device name id " + name );
-    this.log("device name " + this.getName());
+    const name = this.getData().id;
+    this.log(`device name id ${name}`);
+    this.log(`device name ${this.getName()}`);
 
     this.pollInvertor();
 
@@ -23,8 +25,6 @@ class MyHuaweiDevice extends Huawei {
       // poll device state from inverter
       this.pollInvertor();
     }, RETRY_INTERVAL);
- 
-
   }
 
   /**
@@ -42,7 +42,7 @@ class MyHuaweiDevice extends Huawei {
    * @param {string[]} event.changedKeys An array of keys changed since the previous version
    * @returns {Promise<string|void>} return a custom message that will be displayed
    */
-  async onSettings({ oldSettings: {}, newSettings: {}, changedKeys: {} }): Promise<string|void> {
+  async onSettings({ oldSettings: {}, newSettings: {}, changedKeys: {} }): Promise<string | void> {
     this.log('MyHuaweiDevice settings where changed');
   }
 
@@ -62,33 +62,34 @@ class MyHuaweiDevice extends Huawei {
     this.log('MyHuaweiDevice has been deleted');
     this.homey.clearInterval(this.timer);
   }
-  
+
   delay(ms: any) {
-    return new Promise(resolve => setTimeout(resolve, ms));
+    return new Promise((resolve) => setTimeout(resolve, ms));
   }
 
   async pollInvertor() {
-    this.log("pollInvertor");
+    this.log('pollInvertor');
     this.log(this.getSetting('address'));
 
-    let modbusOptions = {
-      'host': this.getSetting('address'),
-      'port': this.getSetting('port'),
-      'unitId': this.getSetting('id'),
-      'timeout': 50,
-      'autoReconnect': false,
-      'logLabel' : 'huawei Inverter',
-      'logLevel': 'error',
-      'logEnabled': true
-    }    
+    const modbusOptions = {
+      host: this.getSetting('address'),
+      port: this.getSetting('port'),
+      unitId: this.getSetting('id'),
+      timeout: 50,
+      autoReconnect: false,
+      logLabel: 'huawei Inverter',
+      logLevel: 'error',
+      logEnabled: true,
+    };
 
-    let socket = new net.Socket();
-    var unitID = this.getSetting('id');
-    let client = new Modbus.client.TCP(socket, unitID, 3500);
+    const socket = new net.Socket();
+    const unitID = this.getSetting('id');
+    const client = new Modbus.client.TCP(socket, unitID, 3500);
     socket.setKeepAlive(false);
     socket.connect(modbusOptions);
 
-    socket.on('connect', async () => {
+    const errorContext = `Huawei driver=${this.driver.id} device=${this.getData().id} name=${this.getName()} poll unit=${unitID}`;
+    const readAndPublish = withErrorContext(errorContext, async () => {
       console.log('Connected ...');
       console.log(modbusOptions);
       const startTime = new Date();
@@ -96,20 +97,24 @@ class MyHuaweiDevice extends Huawei {
 
       const checkRegisterRes = await checkHoldingRegisterHuawei(this.holdingRegisters, client);
 
-      console.log('disconnect'); 
+      console.log('disconnect');
       client.socket.end();
       socket.end();
-      const finalRes = { ...checkRegisterRes }
-      this.processResult(finalRes)
+      const finalRes = { ...checkRegisterRes };
+      await this.processResult(finalRes);
       const endTime = new Date();
       const timeDiff = endTime.getTime() - startTime.getTime();
-      let seconds = Math.floor(timeDiff / 1000);
-      console.log("total time: " +seconds + " seconds");
-    });    
+      const seconds = Math.floor(timeDiff / 1000);
+      console.log(`total time: ${seconds} seconds`);
+    });
+    socket.on('connect', () => readAndPublish().catch((error) => {
+      socket.destroy();
+      this.error(error);
+    }));
 
     socket.on('close', () => {
       console.log('Client closed');
-    });  
+    });
 
     socket.on('timeout', () => {
       console.log('socket timed out!');
@@ -121,7 +126,7 @@ class MyHuaweiDevice extends Huawei {
       console.log(err);
       client.socket.end();
       socket.end();
-    })
+    });
   }
 }
 

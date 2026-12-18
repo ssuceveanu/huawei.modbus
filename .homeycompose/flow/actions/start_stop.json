@@ -1,0 +1,41 @@
+{
+  "title": {
+    "en": "Set inverter to",
+    "sv": "Ställ in växelriktaren till"
+  },
+  "titleFormatted": {
+    "en": "Set inverter to [[mode]]",
+    "sv": "Ställ in växelriktaren till [[mode]]"
+  },
+  "args": [
+    {
+      "name": "mode",
+      "type": "dropdown",
+      "values": [
+        {
+          "id": "206",
+          "title": {
+            "en": "Stop",
+            "nl": "Uitgeschakeld",
+            "de": "Deaktiviert",
+            "sv": "Inaktiverad"
+          }
+        },
+        {
+          "id": "207",
+          "title": {
+            "en": "Start",
+            "nl": "Ingeschakeld",
+            "de": "Aktiviert",
+            "sv": "Aktiverad"
+          }
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=sungrow|sungrowhybirdwithbatt"
+    }
+  ]
+}

@@ -2,16 +2,32 @@
   "highlight": true,
   "title": {
     "en": "The solar power changed",
-    "nl": "Het solar vermogen is veranderd",
-    "de": "Solarleistung hat sich geändert"
+    "da": "Solcelleeffekten er ændret",
+    "de": "Solarleistung hat sich geändert",
+    "es": "La potencia solar ha cambiado",
+    "fr": "La puissance solaire a changé",
+    "it": "La potenza solare è cambiata",
+    "ko": "태양광 출력이 변경됨",
+    "nl": "Het zonnevermogen is veranderd",
+    "no": "Solcelleeffekten er endret",
+    "pl": "Moc instalacji solarnej uległa zmianie",
+    "sv": "Soleffekten har ändrats"
   },
   "tokens": [
     {
       "name": "measure_power",
       "title": {
         "en": "Power",
+        "da": "Effekt",
+        "de": "Leistung",
+        "es": "Potencia",
+        "fr": "Puissance",
+        "it": "Potenza",
+        "ko": "전력",
         "nl": "Vermogen",
-			  "de": "Leistung"
+        "no": "Effekt",
+        "pl": "Moc",
+        "sv": "Effekt"
       },
       "type": "number",
       "example": 100
@@ -21,7 +37,7 @@
     {
       "type": "device",
       "name": "device",
-      "filter": "driver_id=invertor|invertorwithbatt|sungrowhybirdwithbatt"
+      "filter": "driver_id=invertor|invertorwithbatt|sungrowhybirdwithbatt|sungrow|sigenergywithbatt|huawei|huaweiwithbatt|wattsonic|huaweiwithemma|growatt|growatt_tls|growattwithbatt|kostal"
     }
   ]
 }

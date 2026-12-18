@@ -1,25 +1,32 @@
 {
-    "title": {
-        "en": "Set Active Power Limit to",
-        "de": "Setze Aktive Leistungsbeschränkung auf"
+  "title": {
+    "en": "Set Active Power Limit to",
+    "de": "Setze Aktive Leistungsbeschränkung auf",
+    "sv": "Ange effektbegränsning till"
+  },
+  "titleFormatted": {
+    "en": "Set Active Power Limit to [[value]]%",
+    "de": "Setze Aktive Leistungsbeschränkung auf [[value]]%",
+    "sv": "Ange effektbegränsning till [[value]]%"
+  },
+  "args": [
+    {
+      "type": "range",
+      "name": "value",
+      "title": {
+        "en": "percentage",
+        "de": "Prozent",
+        "sv": "Procent"
+      },
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "labelDecimals": 0
     },
-    "args": [
-        {
-            "type": "range",
-            "name": "value",
-            "title": {
-                "en": "percentage",
-                "de": "Prozent"
-            },
-            "min": 0,
-            "max": 100,
-            "step": 1,
-            "labelDecimals": 0
-        },
-        {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=invertor|invertorwithbatt"
-        }
-    ]
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=invertor|invertorwithbatt"
+    }
+  ]
 }

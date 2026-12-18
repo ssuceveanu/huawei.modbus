@@ -1,7 +1,7 @@
 {
   "id": "solaredge.modbus",
-  "version": "3.0.116",
-  "compatibility": ">=5.0.0",
+  "version": "3.0.314",
+  "compatibility": ">=12.13.0",
   "sdk": 3,
   "brandColor": "#df001c",
   "platforms": [
@@ -28,10 +28,12 @@
       "sunways",
       "solinteg",
       "A-Tronix",
-      "St-ems",
+      "st-ems",
       "sungrow",
       "huawei",
-      "solax"
+      "solax",
+      "kostal",
+      "sigenergy"
     ],
     "nl": [
       "solaredge",
@@ -45,10 +47,12 @@
       "sunways",
       "solinteg",
       "A-Tronix",
-      "St-ems",
+      "st-ems",
       "sungrow",
       "huawei",
-      "solax"
+      "solax",
+      "kostal",
+      "sigenergy"
     ],
     "de": [
       "solaredge",
@@ -60,10 +64,12 @@
       "sunways",
       "solinteg",
       "A-Tronix",
-      "St-ems",
+      "st-ems",
       "sungrow",
       "huawei",
-      "solax"   
+      "solax",
+      "kostal",
+      "sigenergy"
     ]
   },
   "bugs": {
@@ -92,6 +98,10 @@
       {
         "name": "Jelger Haanstra",
         "email": "homey@solidewebservices.com"
+      },
+      {
+        "name": "Danee de Kruyff",
+        "email": "daneedekruyff@outlook.com"
       }
     ]
   }

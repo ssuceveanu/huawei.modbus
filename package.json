@@ -2,19 +2,38 @@
   "name": "solaredge.modbus",
   "version": "1.0.0",
   "main": "app.ts",
+  "engines": {
+    "node": ">=16.0.0"
+  },
   "scripts": {
     "build": "tsc",
-    "lint": "eslint --ext .js,.ts --ignore-path .gitignore ."
+    "clean": "del-cli ./.homeybuild/** ./node_modules/**",
+    "format": "prettier --write .",
+    "lint": "eslint --ext .js,.ts --ignore-path .gitignore .",
+    "test:solar-power": "npm run build && node .homeybuild/tests/solar-power.test.cjs",
+    "validate": "homey app validate",
+    "test:virtual-battery": "npm run build && node .homeybuild/tests/virtual-battery.test.cjs",
+    "test:solaredge-counters": "npm run build && node .homeybuild/tests/solaredge-counters.test.cjs",
+    "test:solaredge-partial-poll": "npm run build && node .homeybuild/tests/solaredge-partial-poll.test.cjs",
+    "test:sungrow-enum": "npm run build && node .homeybuild/tests/sungrow-enum.test.cjs",
+    "test:huawei-wattsonic-partial-poll": "npm run build && node .homeybuild/tests/huawei-wattsonic-partial-poll.test.cjs",
+    "test:huawei-error-context": "npm run build && node .homeybuild/tests/huawei-error-context.test.cjs",
+    "test:solaredge-flow-listeners": "npm run build && node .homeybuild/tests/solaredge-flow-listeners.test.cjs",
+    "test:growatt-error-context": "npm run build && node .homeybuild/tests/growatt-error-context.test.cjs",
+    "test:huawei-status-enum": "npm run build && node .homeybuild/tests/huawei-status-enum.test.cjs",
+    "test:remaining-error-context": "npm run build && node .homeybuild/tests/remaining-error-context.test.cjs",
+    "test:huawei-write": "npm run build && node .homeybuild/tests/huawei-write.test.cjs"
   },
   "devDependencies": {
-    "@tsconfig/node12": "^1.0.9",
-    "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.0",
-    "@types/node": "^17.0.17",
+    "@tsconfig/node16": "^16.1.8",
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.12",
+    "@types/node": "^25.0.3",
     "eslint": "^7.32.0",
-    "eslint-config-athom": "^3.0.1",
-    "typescript": "^4.5.5"
+    "eslint-config-athom": "^3.1.5",
+    "typescript": "^5.9.3"
   },
   "dependencies": {
-    "jsmodbus": "^4.0.6"
+    "jsmodbus": "^4.0.10",
+    "moment-timezone": "^0.5.47"
   }
 }
